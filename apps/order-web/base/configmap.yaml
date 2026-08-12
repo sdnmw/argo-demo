@@ -14,11 +14,3 @@ data:
         <p>交付方式：Argo CD + Kustomize</p>
       </body>
     </html>
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: prune-demo-config
-data:
-  purpose: "Remove this file from Git to observe Argo CD prune"
-
