@@ -1,0 +1,5 @@
+NAME              SYNC STATUS   HEALTH STATUS
+order-web-mw      Synced        Healthy
+order-web-sida    Synced        Healthy
+order-worker-sida Synced        Healthy
+

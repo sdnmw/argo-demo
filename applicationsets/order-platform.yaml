@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: order-platform
+  namespace: argocd
+spec:
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            iwei.io/workload-cluster: "true"
+  template:
+    metadata:
+      name: 'order-web-{{name}}'
+      labels:
+        iwei.io/cluster: '{{name}}'
+    spec:
+      project: iwei-platform
+      source:
+        repoURL: https://github.com/sdnmw/argo-demo.git
+        targetRevision: main
+        path: 'apps/order-web/overlays/{{name}}'
+      destination:
+        server: '{{server}}'
+        namespace: iwei-order
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+

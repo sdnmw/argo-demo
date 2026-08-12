@@ -1,0 +1,20 @@
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: copy-contour-plugin
+          image: release.daocloud.io/skoala/rollouts-plugin-trafficrouter-contour:v0.3.0
+          command: [/bin/sh, -c]
+          args: [cp /bin/rollouts-plugin-trafficrouter-contour /plugins/rollouts-plugin-trafficrouter-contour]
+          volumeMounts:
+            - name: contour-plugin
+              mountPath: /plugins
+      containers:
+        - name: argo-rollouts
+          volumeMounts:
+            - name: contour-plugin
+              mountPath: /plugins
+      volumes:
+        - name: contour-plugin
+          emptyDir: {}
+

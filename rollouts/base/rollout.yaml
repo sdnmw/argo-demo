@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: order-rollout
+spec:
+  replicas: 5
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: order-rollout
+  template:
+    metadata:
+      labels:
+        app: order-rollout
+    spec:
+      containers:
+        - name: order-web
+          image: quay.m.daocloud.io/argoproj/rollouts-demo:blue
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+  strategy:
+    canary:
+      stableService: order-rollout-stable
+      canaryService: order-rollout-canary
+      trafficRouting:
+        plugins:
+          argoproj-labs/contour:
+            httpProxies:
+              - order-rollout
+      steps:
+        - setWeight: 20
+        - pause: {}
+        - setWeight: 50
+        - pause: {duration: 60s}
+        - setWeight: 100
+

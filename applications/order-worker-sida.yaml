@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-worker-sida
+  namespace: argocd
+spec:
+  project: iwei-platform
+  source:
+    repoURL: https://github.com/sdnmw/argo-demo.git
+    targetRevision: main
+    path: apps/order-worker-chart
+    helm:
+      releaseName: order-worker
+      parameters:
+        - name: replicaCount
+          value: "2"
+        - name: environment
+          value: sida
+  destination:
+    name: sida
+    namespace: iwei-order
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

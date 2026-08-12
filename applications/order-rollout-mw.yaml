@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-rollout-mw
+  namespace: argocd
+spec:
+  project: iwei-platform
+  source:
+    repoURL: https://github.com/sdnmw/argo-demo.git
+    targetRevision: main
+    path: rollouts/overlays/mw
+  destination:
+    name: mw
+    namespace: iwei-rollout
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-rollout-sida
+  namespace: argocd
+spec:
+  project: iwei-platform
+  source:
+    repoURL: https://github.com/sdnmw/argo-demo.git
+    targetRevision: main
+    path: rollouts/overlays/sida
+  destination:
+    name: sida
+    namespace: iwei-rollout
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+

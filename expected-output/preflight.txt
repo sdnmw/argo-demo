@@ -1,0 +1,5 @@
+mgmt context=sks-mgmt-admin@sks-mgmt server=v1.27.x
+mw context=mw-admin@mw server=v1.27.x
+sida context=sida-admin@sida server=v1.27.x
+preflight passed
+

@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: iwei-order
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: ConfigMap
+      name: order-web-content
+    patch: |-
+      - op: replace
+        path: /data/index.html
+        value: |
+          <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>mw 订单服务</title></head>
+          <body style="font-family:system-ui;margin:48px;line-height:1.7"><h1>订单服务运行正常</h1>
+          <p>应用版本：<strong>v1.0.0</strong></p><p>部署环境：<strong>mw</strong></p>
+          <p>交付方式：Argo CD + Kustomize</p></body></html>
+

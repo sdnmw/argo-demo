@@ -1,0 +1,35 @@
+pipeline {
+  agent any
+  environment {
+    IMAGE = 'registry.example.com/iwei/order-web'
+  }
+  stages {
+    stage('Test') {
+      steps { sh 'make test' }
+    }
+    stage('Build and push image') {
+      steps {
+        sh 'docker build -t ${IMAGE}:${GIT_COMMIT} .'
+        sh 'docker push ${IMAGE}:${GIT_COMMIT}'
+      }
+    }
+    stage('Update GitOps branch') {
+      steps {
+        sh '''
+          git checkout -b release/${BUILD_NUMBER}
+          cd rollouts/base
+          kustomize edit set image order-web=${IMAGE}:${GIT_COMMIT}
+          git add kustomization.yaml
+          git commit -m "release: order-web ${GIT_COMMIT}"
+          git push origin HEAD
+        '''
+      }
+    }
+  }
+  post {
+    success {
+      echo 'CI stops after pushing the Git change. Argo CD owns cluster delivery.'
+    }
+  }
+}
+

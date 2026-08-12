@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: iwei-platform
+  namespace: argocd
+spec:
+  description: 云原生 IWEI 多集群 GitOps 实验
+  sourceRepos:
+    - https://github.com/sdnmw/argo-demo.git
+  destinations:
+    - namespace: '*'
+      server: '*'
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+

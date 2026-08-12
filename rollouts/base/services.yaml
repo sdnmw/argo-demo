@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-rollout-stable
+spec:
+  selector:
+    app: order-rollout
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-rollout-canary
+spec:
+  selector:
+    app: order-rollout
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+

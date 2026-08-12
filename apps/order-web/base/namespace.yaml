@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: iwei-order
+  labels:
+    app.kubernetes.io/part-of: iwei-order-platform
+
