@@ -14,6 +14,8 @@
 make rollout-demo
 ```
 
+安装脚本默认将 Quay 镜像改写到 DaoCloud 代理，可通过 `QUAY_MIRROR` 替换为企业内部镜像仓库。
+
 首次同步运行 `blue` 基线。创建分支，将 `rollouts/base/rollout.yaml` 中镜像从 `blue` 改为 `yellow`，提交并合并。Argo CD 同步新 Revision 后，Rollout 在第一步暂停：
 
 ```text
@@ -35,4 +37,3 @@ stable=80, canary=20
 100 次请求的 blue/yellow 数量应接近 80/20，少量波动属于随机负载均衡结果。随后在 Dashboard 执行 Promote，进入 50/50，再到 100%；另一次升级可执行 Abort，确认流量恢复到 Stable。
 
 若权重不变化，检查插件进程、`argo-rollouts-config`、Controller RBAC 和 HTTPProxy 名称。若权重正确但请求比例错误，检查 Contour 是否已接受 HTTPProxy、Host Header 和入口 IP/NodePort。
-

@@ -11,6 +11,8 @@ dashboard=$(mktemp)
 trap 'rm -f "$install" "$dashboard"' EXIT
 curl -fsSL "https://github.com/argoproj/argo-rollouts/releases/download/${ROLLOUTS_VERSION}/install.yaml" > "$install"
 curl -fsSL "https://github.com/argoproj/argo-rollouts/releases/download/${ROLLOUTS_VERSION}/dashboard-install.yaml" > "$dashboard"
+QUAY_MIRROR=${QUAY_MIRROR:-quay.m.daocloud.io}
+sed -i.bak -e "s#quay.io/#${QUAY_MIRROR}/#g" "$install" "$dashboard"
 
 for pair in "mw:$MW_KUBECONFIG" "sida:$SIDA_KUBECONFIG"; do
   name=${pair%%:*}; kubeconfig=${pair#*:}
@@ -24,4 +26,3 @@ for pair in "mw:$MW_KUBECONFIG" "sida:$SIDA_KUBECONFIG"; do
   wait_deployment "$kubeconfig" argo-rollouts argo-rollouts-dashboard 420s
   echo "$name Argo Rollouts installed"
 done
-
