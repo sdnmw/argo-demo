@@ -12,9 +12,17 @@ spec:
   destination:
     name: mw
     namespace: iwei-rollout
+  ignoreDifferences:
+    - group: projectcontour.io
+      kind: HTTPProxy
+      name: order-rollout
+      namespace: iwei-rollout
+      jsonPointers:
+        - /spec/routes/0/services/0/weight
+        - /spec/routes/0/services/1/weight
   syncPolicy:
     automated: {prune: true, selfHeal: true}
-    syncOptions: [CreateNamespace=true]
+    syncOptions: [CreateNamespace=true, RespectIgnoreDifferences=true]
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -30,6 +38,14 @@ spec:
   destination:
     name: sida
     namespace: iwei-rollout
+  ignoreDifferences:
+    - group: projectcontour.io
+      kind: HTTPProxy
+      name: order-rollout
+      namespace: iwei-rollout
+      jsonPointers:
+        - /spec/routes/0/services/0/weight
+        - /spec/routes/0/services/1/weight
   syncPolicy:
     automated: {prune: true, selfHeal: true}
-    syncOptions: [CreateNamespace=true]
+    syncOptions: [CreateNamespace=true, RespectIgnoreDifferences=true]

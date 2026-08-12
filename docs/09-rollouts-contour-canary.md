@@ -7,6 +7,8 @@
 - Contour `HTTPProxy` 将入口流量按权重发送到两个 Service。
 - Rollouts Contour Plugin 根据 `setWeight` 修改 `HTTPProxy`。
 
+Argo CD 仍管理 `HTTPProxy` 的域名、路由和 Service 引用，但 Application 通过 `ignoreDifferences` 忽略两个动态 `weight` 字段，并启用 `RespectIgnoreDifferences`。否则 Self Heal 会把 Rollouts 写入的 80/20 恢复成 Git 中的 100/0，两套 Controller 会持续争夺同一字段。
+
 安装入口：
 
 ```bash
@@ -34,6 +36,6 @@ stable=80, canary=20
 ./scripts/test-canary-traffic.sh
 ```
 
-100 次请求的 blue/yellow 数量应接近 80/20，少量波动属于随机负载均衡结果。随后在 Dashboard 执行 Promote，进入 50/50，再到 100%；另一次升级可执行 Abort，确认流量恢复到 Stable。
+脚本请求 Demo 的 `/color` 接口。100 次请求的 blue/yellow 数量应接近 80/20，少量波动属于随机负载均衡结果。随后在 Dashboard 执行 Promote，进入 50/50，再到 100%；另一次升级可执行 Abort，确认流量恢复到 Stable。
 
 若权重不变化，检查插件进程、`argo-rollouts-config`、Controller RBAC 和 HTTPProxy 名称。若权重正确但请求比例错误，检查 Contour 是否已接受 HTTPProxy、Host Header 和入口 IP/NodePort。
