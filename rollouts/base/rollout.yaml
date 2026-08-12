@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: order-web
-          image: docker.m.daocloud.io/argoproj/rollouts-demo:yellow
+          image: docker.m.daocloud.io/argoproj/rollouts-demo:green
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
