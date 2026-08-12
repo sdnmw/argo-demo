@@ -6,7 +6,7 @@ metadata:
 spec:
   project: iwei-platform
   source:
-    repoURL: https://gitclone.com/github.com/sdnmw/argo-demo.git
+    repoURL: https://ghproxy.net/https://github.com/sdnmw/argo-demo.git
     targetRevision: main
     path: platform/mw
   destination:
@@ -26,7 +26,7 @@ metadata:
 spec:
   project: iwei-platform
   source:
-    repoURL: https://gitclone.com/github.com/sdnmw/argo-demo.git
+    repoURL: https://ghproxy.net/https://github.com/sdnmw/argo-demo.git
     targetRevision: main
     path: platform/sida
   destination:

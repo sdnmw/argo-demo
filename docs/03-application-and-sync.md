@@ -15,7 +15,7 @@ kubectl --kubeconfig "$MGMT_KUBECONFIG" apply -f applicationsets/order-platform.
 - `applicationsets/order-platform.yaml` 选择带 `iwei.io/workload-cluster=true` 标签的 Cluster Secret。
 - `apps/order-web/overlays/mw` 与 `sida` 保存环境差异。
 
-本实验网络无法从集群直接连接 GitHub，因此 Argo CD 使用 `gitclone.com/github.com/...` 作为只读加速地址。代码、分支和 Pull Request 仍只写入 GitHub；网络可直连的环境可把所有 `repoURL` 改回 GitHub 原地址。
+本实验网络无法从集群直接连接 GitHub，因此 Argo CD 使用 `ghproxy.net/https://github.com/...` 作为只读加速地址。代码、分支和 Pull Request 仍只写入 GitHub；网络可直连的环境可把所有 `repoURL` 改回 GitHub 原地址。选择代理前必须比较其 `git ls-remote HEAD` 与 GitHub Commit SHA，避免缓存旧版本。
 
 ## UI 操作
 
