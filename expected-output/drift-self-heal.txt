@@ -1,0 +1,9 @@
+before drift:
+order-web-mw sync=Synced replicas=2
+
+manual change:
+deployment.apps/order-web scaled
+order-web-mw sync=OutOfSync live replicas=5 desired replicas=2
+
+after self heal:
+order-web-mw sync=Synced replicas=2

@@ -1,0 +1,19 @@
+20 percent pause:
+mw   phase=Paused step=1 stable=80 canary=20
+sida phase=Paused step=1 stable=80 canary=20
+
+observed traffic (100 requests):
+mw   82 blue, 18 yellow
+sida 82 blue, 18 yellow
+
+after promote:
+mw   phase=Healthy step=5
+sida phase=Healthy step=5
+
+after aborting a green revision:
+mw   phase=Degraded aborted=true stable=100
+sida phase=Degraded aborted=true stable=100
+
+final retained state after restoring yellow in Git:
+mw   phase=Healthy step=5
+sida phase=Healthy step=5

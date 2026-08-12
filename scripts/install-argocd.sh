@@ -29,6 +29,8 @@ kubectl --kubeconfig "$MGMT_KUBECONFIG" -n argocd patch configmap argocd-cm \
 for deployment in argocd-server argocd-repo-server argocd-applicationset-controller; do
   wait_deployment "$MGMT_KUBECONFIG" argocd "$deployment" 420s
 done
+kubectl --kubeconfig "$MGMT_KUBECONFIG" -n argocd rollout status \
+  statefulset/argocd-application-controller --timeout=420s
 kubectl --kubeconfig "$MGMT_KUBECONFIG" -n argocd get pods
 echo "Argo CD ${ARGOCD_VERSION} installed"
 echo "UI: kubectl --kubeconfig \"$MGMT_KUBECONFIG\" -n argocd port-forward svc/argocd-server 8080:443"
