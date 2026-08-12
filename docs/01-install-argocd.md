@@ -8,6 +8,8 @@ Argo CD 只安装在管理集群。`argocd-repo-server` 拉取并渲染 Git，`a
 make install
 ```
 
+默认将 Quay、GHCR 和 Redis 官方镜像改写到 DaoCloud 代理。企业内网可以在执行前设置 `QUAY_MIRROR`、`GHCR_MIRROR`、`DOCKER_MIRROR` 指向内部镜像仓库；网络可直连时可将它们设回官方域名。
+
 脚本执行 `scripts/install-argocd.sh` 和 `scripts/install-rollouts.sh`。若只安装 Argo CD：
 
 ```bash
@@ -33,4 +35,3 @@ kubectl --kubeconfig "$MGMT_KUBECONFIG" -n argocd port-forward svc/argocd-server
 - UI 证书告警：实验使用 Argo CD 自签名证书；生产应通过企业 Ingress/Gateway 配置可信证书。
 
 清理会删除整个 `argocd` Namespace，见 `docs/11-cleanup.md`。
-

@@ -17,7 +17,7 @@ spec:
     spec:
       project: iwei-platform
       source:
-        repoURL: https://github.com/sdnmw/argo-demo.git
+        repoURL: https://gitclone.com/github.com/sdnmw/argo-demo.git
         targetRevision: main
         path: 'apps/order-web/overlays/{{name}}'
       destination:
@@ -29,4 +29,3 @@ spec:
           selfHeal: true
         syncOptions:
           - CreateNamespace=true
-

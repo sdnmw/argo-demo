@@ -15,6 +15,8 @@ kubectl --kubeconfig "$MGMT_KUBECONFIG" apply -f applicationsets/order-platform.
 - `applicationsets/order-platform.yaml` 选择带 `iwei.io/workload-cluster=true` 标签的 Cluster Secret。
 - `apps/order-web/overlays/mw` 与 `sida` 保存环境差异。
 
+本实验网络无法从集群直接连接 GitHub，因此 Argo CD 使用 `gitclone.com/github.com/...` 作为只读加速地址。代码、分支和 Pull Request 仍只写入 GitHub；网络可直连的环境可把所有 `repoURL` 改回 GitHub 原地址。
+
 ## UI 操作
 
 进入 `Applications`，应看到 `order-web-mw` 和 `order-web-sida`。打开任意一个 Application：
@@ -32,4 +34,3 @@ kubectl --kubeconfig "$SIDA_KUBECONFIG" -n iwei-order get deploy order-web
 ```
 
 两边均 Ready，副本数分别为 2 和 3。若 Application 为 `OutOfSync`，在 UI 中点击 `APP DIFF`，先看渲染失败还是 Live 状态不同，不要直接反复 Sync。
-

@@ -10,7 +10,7 @@
 - Argo CD: v3.4.2；若与旧 Kubernetes 明确不兼容，使用最新 v2.13.x
 - Argo Rollouts: v1.9.1
 - Contour: 两个业务集群已经安装并支持 `HTTPProxy`
-- 本地工具: `kubectl`、`curl`、`git`、`jq`
+- 本地工具: `kubectl`、`curl`、`git`、`jq`。建议 kubectl 与 Server Version 的 minor 版本偏差不超过 1。
 
 设置环境变量：
 
@@ -36,4 +36,3 @@ make preflight
 - 如果 Cluster API 中没有目标集群，只影响管理关系展示；只要 kubeconfig 可用，Argo CD 仍可注册目标集群。
 
 本章不创建资源，无需清理。
-

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: iwei-platform
   source:
-    repoURL: https://github.com/sdnmw/argo-demo.git
+    repoURL: https://gitclone.com/github.com/sdnmw/argo-demo.git
     targetRevision: main
     path: app-of-apps/children
   destination:
@@ -16,4 +16,3 @@ spec:
     automated:
       prune: true
       selfHeal: true
-

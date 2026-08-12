@@ -6,11 +6,10 @@ metadata:
 spec:
   description: 云原生 IWEI 多集群 GitOps 实验
   sourceRepos:
-    - https://github.com/sdnmw/argo-demo.git
+    - https://gitclone.com/github.com/sdnmw/argo-demo.git
   destinations:
     - namespace: '*'
       server: '*'
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'
-
